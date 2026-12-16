@@ -74,7 +74,7 @@ function Invoke-DetectBlobEvent {
         [string]$FilePath
     )
 
-    $jsonBody = @(
+    $payload = @(
         @{
             id              = "test-event-1"
             eventType       = "Microsoft.Storage.BlobCreated"
@@ -88,7 +88,9 @@ function Invoke-DetectBlobEvent {
             dataVersion     = "1.0"
             metadataVersion = "1"
         }
-    ) | ConvertTo-Json -AsArray -Depth 3
+    )
+
+    $jsonBody = ConvertTo-Json -InputObject $payload -Depth 3
 
     Invoke-RestMethod -Uri "http://localhost:7071/runtime/webhooks/EventGrid?functionName=DetectBlob" `
         -Method Post `

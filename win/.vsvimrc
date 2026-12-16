@@ -1,11 +1,14 @@
 set nu
 set relativenumber
-set ignorecase
 set incsearch
-set nohlsearch
 set showcmd
 set expandtab
 set tabstop=4
+set showmatch
+set autoindent
+set nohlsearch
+set showmode
+set surround
 let mapleader=" "
 
 nnoremap <SPACE> <Nop>
